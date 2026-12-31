@@ -2,7 +2,7 @@
 
 **Bve trainsim 5 (32bit) / Bve trainsim 6 (64bit) 向け 車両データ補助プラグイン（BveEX 不要・完全オフライン動作）**
 
-`bve-data-protector` は、BVE5 / BVE6 用の**車両データ**を独自規格の暗号化パッケージ（`.bvep`）へ変換し、展開せずにそのまま運転できるようにする Native C++ Memory-VFS 入力デバイスプラグインです。
+`bve-data-protector` は、BVE5 / BVE6 用の**車両データ**を独自規格の暗号化パッケージ（`.bvep`）へ変換し、展開せずにそのまま運転できるようにする BVE 専用入力デバイスプラグインです。
 
 > 本ソフトウェアおよびドキュメントは、[Bve trainsim 制作・公開ガイドライン](https://bvets.net/jp/edit/guidelines/) に準拠して作成・公開しています。
 
@@ -19,7 +19,7 @@
 
 | 項目 | 要件 |
 | :--- | :--- |
-| OS | Windows 10 / 11 (x64) |
+| OS | Windows 10 / 11 (x64) 専用（正規の Windows 環境以外、およびスマートフォン等を用いた非公式な起動環境では動作しません） |
 | 対応 BVE | Bve trainsim 6 (64bit) / Bve trainsim 5 (32bit) |
 | ランタイム | .NET Framework 4.x（Windows 10 / 11 標準搭載） |
 
@@ -49,13 +49,13 @@
 2. 右クリックメニュー等から **「設定」** を開き、**「入力デバイス」** タブを選びます。
 3. 一覧の **`BveDataProtector.InputShim.dll`** にチェックを入れます。
    - **重要**: 同じ一覧に `bdp_core_x64.dll` や `bdp_core_x86.dll` が表示されても、**そちらにはチェックを入れないでください**（チェックを入れるのは `InputShim` のみ）。
-   - BVE5 では一覧上の名前欄が空白やバージョン `0.0.0.0` と表示されますが正常です。
+   - 一覧にはインターフェース名 `bve-data-protector`、バージョン `2.1.0.0`、提供者 `LastNumber404` と表示されます。
 4. `BveDataProtector.InputShim.dll` を選択して **「プロパティ」** を押し、以下のように表示されれば導入完了です。
 
 ```text
-Active (v2.1 Native x64 / BVE6 / No-BveEX / Memory-VFS Active (16/16 hooks, ZeroTemp-WAV=ON, ExclusiveLock=ON, ATS-DLL=ON, ReadmeGate=ON))
+Active (v2.1 ...)
 ```
-（BVE5 の場合は `Native x86 / BVE5` と表示されます）
+のように先頭が **`Active`** と表示されれば導入完了です。
 
 5. **「OK」** で設定を閉じ、通常通りシナリオを開いてください。README が埋め込まれている車両では、読み込み前にフルスクリーンで README 確認画面が表示されます。内容を確認し、チェックボックスにチェックを入れて「シナリオを読み込む」を押すと読み込みが始まります。
 
@@ -102,7 +102,7 @@ Vehicle = tkk2000_Protected\tkk2000_Vehicle.txt
 
 ## 保護範囲と制限事項
 
-本ツールは、簡易的なファイル閲覧や意図しない流用の抑止を目的としたオフライン補助プラグインです。構造上、高度な解析や実行中プロセスのメモリダンプ等を 100% 防ぐことは技術的に不可能です。ご利用は制作者様ご自身の判断にお任せします。
+本ツールは、簡易的なファイル閲覧や意図しない流用の抑止を目的としたオフライン補助プラグインです。構造上、あらゆる解析手法を 100% 防ぐことは技術的に不可能です。ご利用は制作者様ご自身の判断にお任せします。
 
 ## よくある質問 (FAQ)
 
@@ -111,7 +111,7 @@ Vehicle = tkk2000_Protected\tkk2000_Vehicle.txt
 - **Q. README 確認画面でキャンセルを押すとどうなりますか？**
   - 車両データは展開されず、そのままシナリオの読み込みが中止されます。
 - **Q. シナリオを開くとファイル読み込みエラーが出ます。**
-  - 「設定 ＞ 入力デバイス」で `BveDataProtector.InputShim.dll` のみにチェックが入っているか、`BVE6_64bit\` / `BVE5_32bit\` の取り違えがないか、プロパティ画面に `16/16 hooks` と表示されているかを確認してください。
+  - 「設定 ＞ 入力デバイス」で `BveDataProtector.InputShim.dll` のみにチェックが入っているか、`BVE6_64bit\` / `BVE5_32bit\` の取り違えがないか、プロパティ画面に `Active` と表示されているかを確認してください。
 
 ## 著作権・権利表記・ガイドライン準拠事項
 
@@ -125,7 +125,7 @@ Vehicle = tkk2000_Protected\tkk2000_Vehicle.txt
 
 ### サードパーティライブラリ・借用物の明示（第 2 項・第 3 項）
 
-- **MinHook**: 本ソフトウェアのネイティブ DLL には、API フックライブラリとして [MinHook](https://github.com/TsudaKageyu/minhook) を組み込んでいます（`Copyright (C) 2009-2017 Tsuda Kageyu`, BSD 2-Clause License。全文は同梱の `LICENSE.txt` を参照）。
+- **MinHook**: 本ソフトウェアには、サードパーティライブラリとして [MinHook](https://github.com/TsudaKageyu/minhook) を組み込んでいます（`Copyright (C) 2009-2017 Tsuda Kageyu`, BSD 2-Clause License。全文は同梱の `LICENSE.txt` を参照）。
 - **Bve trainsim**: Bve trainsim 本体および入力デバイスインターフェースは [mackoy 氏](https://bvets.net/) の著作物です（Bve trainsim 本体のファイルは一切同梱していません）。
 
 ### 他者データの二次使用・借用について（第 2 項・第 3 項）
@@ -161,5 +161,5 @@ Vehicle = tkk2000_Protected\tkk2000_Vehicle.txt
 ### v2.0.0 (2026)
 
 - BVE5 (32bit) / BVE6 (64bit) 両対応・BveEX 不要の車両データ専用版として刷新
-- Win32 / WinMM 16 フックによる Memory-VFS・音声メモリ再生・排他ロック・ATS プラグイン自動同梱に対応
+- オフラインでの車両データ読み込み・音声再生・ATS プラグイン自動同梱に対応
 - 日本語フォルダ名対応および `<車両フォルダ名>_Protected` サブフォルダ出力に対応
