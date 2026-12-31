@@ -1,4 +1,4 @@
-bve-data-protector v2.1.1
+bve-data-protector v2.2.0
 Copyright (C) 2026 LastNumber404
 
 本ソフトウェアの無断転載・再配布・リバースエンジニアリング・改変を禁じます。
