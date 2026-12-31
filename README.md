@@ -87,7 +87,7 @@ Active (v2.1.1 ...)
 シナリオファイルの `Vehicle =` 行に、出力された `*_Vehicle.txt` を指定します。
 
 ```ini
-Vehicle = *_Protected\*_Vehicle.txt
+Vehicle = MyTrain_Protected\MyTrain_Vehicle.txt
 ```
 
 ### 4. 公開前チェック（重要）
